@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume</title>
+    <link rel="stylesheet" href="styles/theme-toggle.css">
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/grid.css">
+</head>
+
+<body>
+    <header>
+        <button class="toggle-btn">
+            <svg width="40" height="30" viewBox="0 0 60 34" xmlns="http://www.w3.org/2000/svg">
+                <rect class="toggle-track" x="0" y="0" width="60" height="34" rx="17" ry="17" fill="#ccc" />
+                <circle class="toggle-thumb" cx="17" cy="17" r="13" fill="#fff" />
+            </svg>
+        </button>
+    </header>
+
+    <div class="grid-container">
+        <div class="container">
+            <div class="profile-card scroll-card">
+                <div class="profile-card__inner">
+                    <div class="profile-card__front">
+                    </div>
+                    <div class="profile-card__back">
+                    </div>
+                </div>
+            </div>
+            <div class="experience-card scroll-card">
+                <div class="header">
+                    Experience
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="about-me-card scroll-card">
+                <div class="header">
+                    About Me
+                </div>
+            </div>
+            <div class="stack-card scroll-card">
+                <a class="resume" href="resume.pdf" download>Download My Resume</a>
+            </div>
+            <div class="stack-card scroll-card">
+                <div class="header">
+                    Stack
+                </div>
+            </div>
+            <div class="certifications-card scroll-card">
+                <div class="header">
+                    Certifications
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/theme-toggle.js"></script>
+
+    <script src="scripts/scroll-effect.js"></script>
+</body>
+
+</html>

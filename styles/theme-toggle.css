@@ -1,0 +1,41 @@
+header {
+    display: flex;
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 100;
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    transition: opacity 0.2s;
+}
+
+.toggle-btn:hover {
+    opacity: 0.8;
+}
+
+.toggle-btn:active {
+    opacity: 0.6;
+}
+
+.toggle-track {
+    transition: fill 0.3s ease;
+}
+
+.toggle-thumb {
+    transition: cx 0.3s ease, fill 0.3s ease;
+}
+
+.toggle-btn.active .toggle-track {
+    fill: var(--bg-light);
+}
+
+.toggle-btn.active .toggle-thumb {
+    cx: 43;
+}
