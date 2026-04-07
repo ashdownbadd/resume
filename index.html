@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soft UI Pure HTML/CSS Demo</title>
+    <style>
+      :root {
+        --bg-color: #f5f5f7;
+        --text-main: #1a1a1a;
+        --text-muted: #6b6b6b;
+        --accent: #ff5c00;
+        --track-bg: #e9e9eb;
+        --card-bg: #ffffff;
+        --shadow-soft:
+          0 10px 25px -5px rgba(0, 0, 0, 0.05),
+          0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        --shadow-pill:
+          0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+        --shadow-thumb:
+          0 2px 4px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        gap: 40px;
+      }
+
+      .theme-selector-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .label {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--text-muted);
+        margin-left: 4px;
+      }
+
+      .theme-selector {
+        background-color: var(--track-bg);
+        padding: 3px;
+        border-radius: 6px;
+        display: flex;
+        position: relative;
+        width: fit-content;
+      }
+
+      .theme-option {
+        border: none;
+        background: none;
+        padding: 10px 20px;
+        border-radius: 15px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-muted);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: color 0.2s;
+        position: relative;
+        z-index: 1;
+      }
+
+      .theme-option.active {
+        color: var(--text-main);
+      }
+
+      .selector-pill {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        height: calc(100% - 6px);
+        background: white;
+        border-radius: 4px;
+        box-shadow: var(--shadow-pill);
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        z-index: 0;
+      }
+
+      .switch-card {
+        background: var(--card-bg);
+        padding: 24px;
+        border-radius: 32px;
+        box-shadow: var(--shadow-soft);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 340px;
+      }
+
+      .switch-info h3 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 600;
+      }
+
+      .switch-info p {
+        margin: 4px 0 0;
+        font-size: 15px;
+        color: var(--text-muted);
+      }
+
+      .switch {
+        position: relative;
+        width: 60px;
+        height: 34px;
+        background-color: var(--track-bg);
+        border-radius: 17px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        border: none;
+        padding: 0;
+      }
+
+      .switch.on {
+        background-color: var(--accent);
+      }
+
+      .thumb {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 28px;
+        height: 28px;
+        background-color: white;
+        border-radius: 50%;
+        box-shadow: var(--shadow-thumb);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .switch.on .thumb {
+        transform: translateX(26px);
+      }
+
+      .thumb-icon {
+        width: 14px;
+        height: 14px;
+        transition: opacity 0.2s;
+      }
+
+      .thumb .icon-off {
+        opacity: 1;
+        color: var(--text-muted);
+      }
+      .thumb .icon-on {
+        opacity: 0;
+        color: var(--accent);
+        position: absolute;
+      }
+
+      .switch.on .icon-off {
+        opacity: 0;
+      }
+      .switch.on .icon-on {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="theme-selector-container">
+      <span class="label">Select Theme</span>
+      <div class="theme-selector" id="themeSelector">
+        <div class="selector-pill" id="pill"></div>
+        <button class="theme-option active" onclick="setTheme(0, this)">
+          Light
+        </button>
+        <button class="theme-option" onclick="setTheme(1, this)">Dark</button>
+        <button class="theme-option" onclick="setTheme(2, this)">System</button>
+      </div>
+    </div>
+
+    <div class="switch-card">
+      <div class="switch-info">
+        <h3>Theme auto-sync</h3>
+        <p>Sync across all devices.</p>
+      </div>
+      <button class="switch" id="syncSwitch" onclick="toggleSwitch()">
+        <div class="thumb">
+          <svg
+            class="thumb-icon icon-off"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="18.36" x2="5.64" y2="16.94" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg
+            class="thumb-icon icon-on"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </div>
+      </button>
+    </div>
+
+    <script>
+      function setTheme(index, element) {
+        const pill = document.getElementById("pill");
+        const options = document.querySelectorAll(".theme-option");
+
+        options.forEach((opt) => opt.classList.remove("active"));
+        element.classList.add("active");
+
+        const width = element.offsetWidth;
+        const left = element.offsetLeft;
+
+        pill.style.width = width + "px";
+        pill.style.transform = `translateX(${left - 3}px)`;
+      }
+
+      window.onload = () => {
+        const first = document.querySelector(".theme-option.active");
+        const pill = document.getElementById("pill");
+        pill.style.width = first.offsetWidth + "px";
+      };
+
+      function toggleSwitch() {
+        const sw = document.getElementById("syncSwitch");
+        sw.classList.toggle("on");
+      }
+    </script>
+  </body>
+</html>
